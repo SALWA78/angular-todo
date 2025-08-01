@@ -2,49 +2,40 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms'; // Import FormsModule
 import { Task } from './../../models/task.model'
 import { Title } from '@angular/platform-browser';
-import { NgClass } from '@angular/common';
+import { NgClass, NgStyle } from '@angular/common';
+
 import Swal from 'sweetalert2'
 
 @Component({
   selector: 'app-todo-list',
-  imports: [FormsModule,NgClass],
+  imports: [FormsModule,NgClass,NgStyle],
   templateUrl: './todo-list.html',
   styleUrl: './todo-list.css'
 })
 
 export class TodoList {
-
+  image='src/assets/images/image1.jpg'
   notify : boolean = false;
-
   notification={
     message:'',
     position:'',
     alertClass:'',
     duration:3000
   }
-
   img="";
-
   task :string = "";
-
   tasks : Task[] = [];
-
   taskObjet:Task={
    img:"",
    title:""
   }
-  
   chowForm : boolean = false;
-
   Edit : boolean = false
-
-  initTodo(){
-    
+  initTodo(){ 
     this.task='';
     this.chowForm=false;
     this.Edit=false
   }
-
   submit(){
     if(this.Edit){
       this.updateTask()
@@ -53,22 +44,18 @@ export class TodoList {
       this.addTask()
     }
   }
-
   validateTodo(){
     if(!this.task){
-    return false;
+     return false;
+    }
+     return true;
   }
-    return true;
-  }
-
   changeToggleBtn(){
    return this.chowForm? 'Hide' : 'Show';
   }
-
   toggleForm(){
    this.chowForm=!this.chowForm;
   }
-
   triggerNotify(customNotify:any){
     this.notification={
      ...customNotify,
@@ -77,11 +64,9 @@ export class TodoList {
     setTimeout(()=>{
      this.notify=false;
     },this.notification.duration)
-
-  }
-  
+  } 
   addTask(){
-  if(!this.validateTodo()){
+   if(!this.validateTodo()){
     this.triggerNotify({
       message:'please check your input, todo is required',
       position:'toast-bottom toast-end',
@@ -110,15 +95,12 @@ export class TodoList {
       Title:this.task
     }*/
     //this.tasks[this.i].title.push(this.task)
-
-
   editTodo(task:Task, index:number){
    this.chowForm=true;
    this.taskObjet=task;
    this.task=this.taskObjet.title
    this.Edit=true
   }
-
   updateTask(){
     if(!this.validateTodo()){
       this.triggerNotify({
@@ -129,19 +111,16 @@ export class TodoList {
       });
       return;
     }
-   this.taskObjet.title=this.task
-   this.task=''
-   this.triggerNotify({
-    message:'todo updated successfuly',
-    position:'toast-bottom toast-end',
-    alertClass:'toast-warning',
-    duration:3000
-   });
-   
-   this.initTodo()
-   
+    this.taskObjet.title=this.task
+    this.task=''
+    this.triggerNotify({
+     message:'todo updated successfuly',
+     position:'toast-bottom toast-end',
+     alertClass:'toast-warning',
+     duration:3000
+    });
+    this.initTodo()  
   }
-
   deleteTodo(index:number){
     Swal.fire({
       title: "Are you sure?",
@@ -169,8 +148,7 @@ export class TodoList {
        alertClass:'toast-warning',
        duration:3000
       });*/
-   }
-
+  }
   cancel(){
     this.initTodo();
     this.triggerNotify({
