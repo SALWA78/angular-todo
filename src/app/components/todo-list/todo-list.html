@@ -1,0 +1,58 @@
+@if(notify){
+    <div [ngClass]="notification.position"  >
+        <div  [ngClass]="notification.alertClass">
+            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            <span> {{notification.message}} </span> 
+        </div>
+    </div>
+}
+
+<div class="hero " style="background-image: url('/assets/images/image1.jpg');">
+    <div class="hero-content text-neutral-content text-center">
+      <div class="max-w-md">
+        <h1 class="text-5xl font-bold">Hello there</h1>
+        <p class="container  ">My Complete Guide to Effective Angular To-Do List </p>
+        <button type="button"
+                [ngClass]="{
+                  'btn btn-primary': chowForm && !Edit,
+                  'btn btn-warning': Edit
+                }"
+                (click)="toggleForm()" >{{changeToggleBtn()}} 
+          </button>
+      </div>
+    </div>
+</div>
+
+<div class="list-group container mt-3 w-25" >
+    @if( chowForm==true){
+     <div class="container"> 
+       <input type="text" (keyup.enter)="submit()" [(ngModel)]="task" class="form-control "  >
+       <input type="file" [(ngModel)]="img" class="form-control  form-control form-control-sm mt-1">
+       @if(Edit==false) {
+        <button class="btn btn-primary container mt-3" (click)="addTask()">Create</button>
+       }
+       @else{
+        <button class="btn btn-warning ms-5 w- mt-3" (click)="updateTask()">Update</button> 
+        <button class="btn btn-danger ms-2 mt-3" (click)="cancel()">cancel</button> 
+       }
+     </div>
+    }
+    @else{
+     <p class="container ms-5">click the show button</p>
+    }
+    <ul class="list-group mt-3">
+        @for(task of tasks; track task; let i = $index){
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <span (dblclick)="deleteTodo(i)">{{i+1}} {{task.img}} {{task.title}} </span>          
+              <div class="d-flex"><!--d-flex (display:flex)-->
+                <button type="button" class="btn btn-primary ms-2" (click)="editTodo(task,i)">Edit</button>
+                @if(Edit==false){
+                <button type="button" class="btn btn-secondary ms-2" (click)="deleteTodo(i)">Delete</button>
+                }
+              </div>
+            </li>
+        }
+    </ul>
+</div>
+  
+    

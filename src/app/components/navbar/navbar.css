@@ -1,0 +1,12 @@
+li{
+    display:inline;
+}
+ul{
+    background-color: black;
+    padding:10px;
+}
+li a{
+    
+    color: white;
+    padding:8px;
+}
