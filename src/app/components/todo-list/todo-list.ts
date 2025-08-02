@@ -2,13 +2,13 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms'; // Import FormsModule
 import { Task } from './../../models/task.model'
 import { Title } from '@angular/platform-browser';
-import { NgClass, NgStyle } from '@angular/common';
+import { NgClass } from '@angular/common';
 
 import Swal from 'sweetalert2'
 
 @Component({
   selector: 'app-todo-list',
-  imports: [FormsModule,NgClass,NgStyle],
+  imports: [FormsModule,NgClass],
   templateUrl: './todo-list.html',
   styleUrl: './todo-list.css'
 })
